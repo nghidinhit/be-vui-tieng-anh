@@ -3,10 +3,10 @@ const fs = require('fs'), path = require('path'), vm = require('vm'), assert = r
 const ctx = { Math, Set }; ctx.window = ctx; vm.createContext(ctx);
 for (const f of ['util.js', 'lessons/do-does.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, '../js', f), 'utf8'), ctx);
 
-const DO = ['I', 'you', 'we', 'they', 'nam and lan', 'the dogs'], DOES = ['he', 'she', 'it', 'nam', 'my mother', 'your mother', 'the cat'];
+const DO = ['I', 'you', 'we', 'they', 'nam and lan', 'the dogs', 'my friends', 'your friends', 'my parents', 'your parents', 'my sisters', 'your sisters', 'the cats', 'the rabbits'], DOES = ['he', 'she', 'it', 'nam', 'my mother', 'your mother', 'the cat', 'lan', 'my father', 'your father', 'my brother', 'your brother', 'my sister', 'your sister', 'the dog'];
 const low = (s) => (s === 'I' ? s : s.toLowerCase());
 const auxOf = (s) => (DO.includes(low(s)) ? 'do' : DOES.includes(low(s)) ? 'does' : assert.fail('chủ ngữ lạ: ' + s));
-const BASE = 'like|eat|drink|play|read|watch|have|want|run|sleep';
+const BASE = 'like|eat|drink|play|read|watch|have|want|run|sleep|go|ride|speak|make|wash|need|jump';
 const kinds = {}; let n = 0;
 
 function check(s) {
@@ -23,9 +23,9 @@ function check(s) {
 }
 
 for (const l of ctx.App.lessons) l.stages.forEach((st, k) => {
-  for (let r = 0; r < 2000; r++) {
-    const qs = st.make(); assert.equal(qs.length, 10, st.title);
-    assert.equal(new Set(qs.map((q) => q.key || q.en)).size, 10, 'trùng câu: ' + st.title);
+  for (let r = 0; r < 1000; r++) {
+    const qs = st.make(); const size = k === 4 ? 30 : 20; assert.equal(qs.length, size, st.title);
+    assert.equal(new Set(qs.map((q) => q.key || q.en)).size, size, 'trùng câu: ' + st.title);
     for (const q of qs) {
       const kind = check(q.full); kinds[`${k + 1}:${q.ask}`] = (kinds[`${k + 1}:${q.ask}`] || 0) + 1; n++;
       if (q.type === 'choice') {

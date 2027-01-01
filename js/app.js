@@ -145,7 +145,7 @@
       const more = s >= 2 && n + 1 < l.stages.length;
       el.innerHTML = `<section class="card result"><h1>${TITLES[s]}</h1>${stars(s)}
         <p>Bé làm đúng ngay <b>${right}/${count}</b> câu</p>
-        ${s < 3 ? `<p class="vi">${s < 1 ? 'Đúng 5 câu được 1 sao' : s < 2 ? 'Đúng 8 câu được 2 sao' : 'Đúng cả 10 câu được 3 sao'}</p>` : ''}
+        ${s < 3 ? `<p class="vi">Đúng ${s < 1 ? Math.ceil(count * 0.5) : s < 2 ? Math.ceil(count * 0.8) : 'cả ' + count} câu được ${s + 1} sao</p>` : ''}
         <div class="row"><button class="btn${more ? '' : ' go'}" id="again">Làm lại 🔄</button>
         ${more ? `<a class="btn go" href="#/${l.id}/luyen/${n + 2}">${l.stages[n + 1].title} →</a>` : ''}
         <a class="btn" href="#/${l.id}">Về bài học</a></div></section>`;

@@ -16,6 +16,16 @@
     { en: 'Nam', mid: 'Nam', vi: 'Nam', pic: '👦', aux: 'does', pro: 'he', why: 'Nam là một bạn trai, giống <b>he</b>' },
     { en: 'My mother', mid: 'my mother', vi: 'Mẹ mình', askVi: 'Mẹ bạn', askMid: 'your mother', pic: '👩', aux: 'does', pro: 'she', why: 'Mẹ là một người, giống <b>she</b>' },
     { en: 'The cat', mid: 'the cat', vi: 'Chú mèo', pic: '🐱', aux: 'does', pro: 'it', pet: true, why: 'The cat là một con vật, giống <b>it</b>' },
+    { en: 'My friends', mid: 'my friends', vi: 'Các bạn mình', askVi: 'Các bạn của bạn', askMid: 'your friends', pic: '🧒👧', aux: 'do', pro: 'they', why: 'Friends là nhiều bạn, giống <b>they</b>' },
+    { en: 'My parents', mid: 'my parents', vi: 'Bố mẹ mình', askVi: 'Bố mẹ bạn', askMid: 'your parents', pic: '👨👩', aux: 'do', pro: 'they', why: 'Parents là bố và mẹ, giống <b>they</b>' },
+    { en: 'My sisters', mid: 'my sisters', vi: 'Các chị mình', askVi: 'Các chị của bạn', askMid: 'your sisters', pic: '👧👧', aux: 'do', pro: 'they', why: 'Sisters là nhiều người, giống <b>they</b>' },
+    { en: 'The cats', mid: 'the cats', vi: 'Những chú mèo', pic: '🐱🐱', aux: 'do', pro: 'they', pet: true, why: 'The cats là nhiều chú mèo, giống <b>they</b>' },
+    { en: 'The rabbits', mid: 'the rabbits', vi: 'Những chú thỏ', pic: '🐰🐰', aux: 'do', pro: 'they', pet: true, why: 'The rabbits là nhiều chú thỏ, giống <b>they</b>' },
+    { en: 'Lan', mid: 'Lan', vi: 'Lan', pic: '👧', aux: 'does', pro: 'she', why: 'Lan là một bạn gái, giống <b>she</b>' },
+    { en: 'My father', mid: 'my father', vi: 'Bố mình', askVi: 'Bố bạn', askMid: 'your father', pic: '👨', aux: 'does', pro: 'he', why: 'Bố là một người, giống <b>he</b>' },
+    { en: 'My brother', mid: 'my brother', vi: 'Anh trai mình', askVi: 'Anh trai bạn', askMid: 'your brother', pic: '👦', aux: 'does', pro: 'he', why: 'Anh trai là một người, giống <b>he</b>' },
+    { en: 'My sister', mid: 'my sister', vi: 'Chị gái mình', askVi: 'Chị gái bạn', askMid: 'your sister', pic: '👧', aux: 'does', pro: 'she', why: 'Chị gái là một người, giống <b>she</b>' },
+    { en: 'The dog', mid: 'the dog', vi: 'Chú chó', pic: '🐶', aux: 'does', pro: 'it', pet: true, why: 'The dog là một con vật, giống <b>it</b>' },
   ];
 
   // v: động từ gốc, s: dạng đi với he/she/it trong câu khẳng định
@@ -29,6 +39,14 @@
     { v: 'watch', s: 'watches', o: 'TV', vi: 'xem ti vi', pic: '📺' },
     { v: 'have', s: 'has', o: 'a bike', vi: 'có xe đạp', pic: '🚲' },
     { v: 'want', s: 'wants', o: 'a robot', vi: 'muốn có rô-bốt', pic: '🤖' },
+    { v: 'go', s: 'goes', o: 'to school', vi: 'đi học', pic: '🏫' },
+    { v: 'ride', s: 'rides', o: 'a bike', vi: 'đi xe đạp', pic: '🚴' },
+    { v: 'speak', s: 'speaks', o: 'English', vi: 'nói tiếng Anh', pic: '💬' },
+    { v: 'make', s: 'makes', o: 'cakes', vi: 'làm bánh', pic: '🎂' },
+    { v: 'wash', s: 'washes', o: 'the dishes', vi: 'rửa bát', pic: '🍽️' },
+    { v: 'play', s: 'plays', o: 'chess', vi: 'chơi cờ vua', pic: '♟️' },
+    { v: 'need', s: 'needs', o: 'a pen', vi: 'cần bút', pic: '🖊️' },
+    { v: 'eat', s: 'eats', o: 'bananas', vi: 'ăn chuối', pic: '🍌' },
   ];
   const PETS = [
     { v: 'like', s: 'likes', o: 'carrots', vi: 'thích cà rốt', pic: '🥕' },
@@ -36,6 +54,10 @@
     { v: 'run', s: 'runs', o: 'fast', vi: 'chạy nhanh', pic: '💨' },
     { v: 'sleep', s: 'sleeps', o: 'a lot', vi: 'ngủ nhiều', pic: '💤' },
     { v: 'want', s: 'wants', o: 'a ball', vi: 'muốn có bóng', pic: '🎾' },
+    { v: 'eat', s: 'eats', o: 'bread', vi: 'ăn bánh mì', pic: '🍞' },
+    { v: 'jump', s: 'jumps', o: 'high', vi: 'nhảy cao', pic: '⬆️' },
+    { v: 'play', s: 'plays', o: 'outside', vi: 'chơi ngoài trời', pic: '🌳' },
+    { v: 'like', s: 'likes', o: 'apples', vi: 'thích táo', pic: '🍎' },
   ];
 
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -93,7 +115,7 @@
     },
   };
 
-  const set = (...kinds) => () => shuffle(unique(10, (i) => {
+  const set = (n, ...kinds) => () => shuffle(unique(n, (i) => {
     const q = Q[kinds[i % kinds.length]](Math.floor(i / kinds.length));
     return { ...q, options: q.options && shuffle(q.options) };
   }));
@@ -127,11 +149,11 @@
         say: [['🫵🍎', '<b class="c-do">Do</b> you eat apples?', 'Bạn có ăn táo không?'], ['✅', 'Yes, I <b class="c-do">do</b>.', 'Có.'], ['👧🍎', '<b class="c-does">Does</b> she eat apples?', 'Cô ấy có ăn táo không?'], ['❌', 'No, she <b class="c-does">doesn\'t</b>.', 'Không.']] },
     ],
     stages: [
-      { icon: '🚩', title: 'Chọn đội', sub: 'do hay does?', make: set('team') },
-      { icon: '🙅', title: 'Nói "không"', sub: "don't, doesn't", make: set('not', 'not', 'short', 'not', 'verb') },
-      { icon: '❓', title: 'Hỏi và trả lời', sub: 'Do you…? Yes, I do.', make: set('ask', 'reply') },
-      { icon: '🧩', title: 'Xếp câu', sub: 'Ghép thẻ thành câu', make: set('order') },
-      { icon: '🏆', title: 'Thử thách', sub: 'Trộn tất cả', make: set('right', 'reply', 'order', 'verb', 'not') },
+      { icon: '🚩', title: 'Chọn đội', sub: 'do hay does?', make: set(20, 'team') },
+      { icon: '🙅', title: 'Nói "không"', sub: "don't, doesn't", make: set(20, 'not', 'not', 'short', 'not', 'verb') },
+      { icon: '❓', title: 'Hỏi và trả lời', sub: 'Do you…? Yes, I do.', make: set(20, 'ask', 'reply') },
+      { icon: '🧩', title: 'Xếp câu', sub: 'Ghép thẻ thành câu', make: set(20, 'order') },
+      { icon: '🏆', title: 'Thử thách', sub: 'Trộn tất cả', make: set(30, 'right', 'reply', 'order', 'verb', 'not') },
     ],
   });
 })();
